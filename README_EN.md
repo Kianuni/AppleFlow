@@ -11,7 +11,7 @@
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN</a> ·
   <a href="https://github.com/Kianuni/AppleLens">AppleLens</a> ·
-  <a href="https://kianuni.github.io/Lokey-Audit/">Lokey Offline Keyboard</a>
+  <a href="https://kianuni.github.io/Lokey-Audit/">Lokey (Zero-Network iOS Keyboard)</a>
 </p>
 
 ---
@@ -48,7 +48,7 @@
   [1. Erosion-CN] Device Enablement ──▶ [2. AppleFlow] Zero-MitM Routing ──▶ [3. AppleLens] macOS Radar · Probe · Report Lens
 ```
 
-> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://kianuni.github.io/Lokey-Audit/)** — 1:1 native iOS 26 feel paired with on-device Xiaohe/Ziranma Shuangpin, adaptive thumb typo calibration, and zero-copy [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) mounting, physically zero-network ([TestFlight](https://testflight.apple.com/join/Bx9gxXTN) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
+> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://kianuni.github.io/Lokey-Audit/)** — 1:1 native iOS 26 feel across 26-key Full Pinyin (with phrase swipe), 9-key T9 & Xiaohe/Ziranma Shuangpin, plus zero-copy [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) mounting, physically zero-network ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
 
 ---
 

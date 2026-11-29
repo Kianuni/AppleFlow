@@ -11,7 +11,7 @@
   <a href="CHANGELOG.md">更新日志</a> ·
   <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN (国行解锁配套工具)</a> ·
   <a href="https://github.com/Kianuni/AppleLens">AppleLens (macOS 观测与排障台)</a> ·
-  <a href="https://kianuni.github.io/Lokey-Audit/">Lokey (零联网全拼/双拼输入法)</a>
+  <a href="https://kianuni.github.io/Lokey-Audit/">Lokey (原生手感 · 零联网输入法)</a>
 </p>
 
 ---
@@ -99,7 +99,7 @@
   [1. Erosion-CN] 设备端底层准入 ──▶ [2. AppleFlow] 零 MitM 精准分流 ──▶ [3. AppleLens] macOS 观测 · 探针 · 报告解读
 ```
 
-> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://kianuni.github.io/Lokey-Audit/)** —— 1:1 复刻 iOS 26 液态玻璃手感，端侧集成小鹤/自然码双拼、拇指热区纠错与只读 `mmap` [55.3 万词白霜词库](https://github.com/Kianuni/lokey-frost-pack)，物理级零联网（[TestFlight 体验](https://testflight.apple.com/join/Bx9gxXTN) · [源码审计](https://github.com/Kianuni/Lokey-Audit)）。
+> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://kianuni.github.io/Lokey-Audit/)** —— 1:1 原生手感，支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，只读 `mmap` 挂载 [55.3 万词白霜词库](https://github.com/Kianuni/lokey-frost-pack) 久用不闪退，物理级零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit)）。
 
 ---
 
