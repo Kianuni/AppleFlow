@@ -48,7 +48,7 @@
   [1. Erosion-CN] Device Enablement ──▶ [2. AppleFlow] Zero-MitM Routing ──▶ [3. AppleLens] macOS Radar · Probe · Report Lens
 ```
 
-> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://lokeyink.com/)** — 1:1 native iOS 26 feel across 26-key Full Pinyin (with phrase swipe), native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin, plus zero-copy [554k Grammar-Enhanced Frost Pack](https://github.com/Kianuni/lokey-frost-pack) & browser [Pack Studio](https://kianuni.github.io/lokey-frost-pack/), physically zero-network ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
+> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://lokeyink.com/)** — 1:1 native iOS 26 feel across 26-key Full Pinyin (with phrase swipe), native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin, plus zero-copy [554k Grammar-Enhanced Frost Pack](https://github.com/Kianuni/lokey-frost-pack) & browser [Pack Studio](https://studio.lokeyink.com/), physically zero-network ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
 
 ---
 

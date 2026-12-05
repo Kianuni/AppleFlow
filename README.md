@@ -99,7 +99,7 @@
   [1. Erosion-CN] 设备端底层准入 ──▶ [2. AppleFlow] 零 MitM 精准分流 ──▶ [3. AppleLens] macOS 观测 · 探针 · 报告解读
 ```
 
-> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼（含常用词组一笔滑行）、原生双行九宫格 9 键（多音节连续选拼音与标点连击轮换）与小鹤/自然码/微软双拼，只读 `mmap` 挂载 [55.4 万词白霜 + 万象离线语法包](https://github.com/Kianuni/lokey-frost-pack)（附浏览器[词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）久用不闪退，物理级零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit)）。
+> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼（含常用词组一笔滑行）、原生双行九宫格 9 键（多音节连续选拼音与标点连击轮换）与小鹤/自然码/微软双拼，只读 `mmap` 挂载 [55.4 万词白霜 + 万象离线语法包](https://github.com/Kianuni/lokey-frost-pack)（附浏览器[词库合包工坊](https://studio.lokeyink.com/)）久用不闪退，物理级零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit)）。
 
 ---
 
