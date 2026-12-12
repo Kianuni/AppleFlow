@@ -2,6 +2,15 @@
 
 All notable changes to **AppleFlow** are documented in this file.
 
+## [v1.0.2](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.2) — 2026-12-12
+
+### 分流规则升级 (Routing Rules)
+- **新增 iOS 27 / 27.3 在线 Siri AI 云端接口分流（[#2](https://github.com/Kianuni/AppleFlow/issues/2)）**：在 `Apple-PCC`、`Apple-AI-All`、`AppleFlow-All` 规则集、7 大客户端模块、在线工作台生成器及 Clash / Mihomo / Stash `fake-ip-filter` 中同步补齐 `DOMAIN,api-siri-prod.apple.com`，解决在线 Siri AI 请求落入 `Apple_All` 直连导致的连接报错，同时不影响 `guzzoni.apple.com` / `*.siri.apple.com` 的中文语音与来电筛选直连。
+
+**Full Changelog**: https://github.com/Kianuni/AppleFlow/compare/v1.0.1...v1.0.2
+
+---
+
 ## [v1.0.1](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.1) — 2026-11-14
 
 ### 分流规则升级 (Routing Rules)

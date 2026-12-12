@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_RAW = "https://raw.githubusercontent.com/Kianuni/AppleFlow/main"
 HOMEPAGE = "https://kianuni.github.io/AppleFlow/"
 REPO_URL = "https://github.com/Kianuni/AppleFlow"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 # 1. Siri & Mandarin Call Screening — MUST go DIRECT with real IP (never proxy, never Fake-IP)
 SIRI_DIRECT_RULES: list[tuple[str, str, str]] = [
@@ -36,6 +36,7 @@ SIRI_DIRECT_RULES: list[tuple[str, str, str]] = [
 # 2. Apple Intelligence Private Cloud Compute (PCC), OHTTP Relay & Geo-Eligibility
 APPLE_PCC_RULES: list[tuple[str, str, str]] = [
     ("DOMAIN", "gspe1-ssl.ls.apple.com", "Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）"),
+    ("DOMAIN", "api-siri-prod.apple.com", "iOS 27+ 在线 Siri AI 云端推理与编排接口"),
     ("DOMAIN-SUFFIX", "issuer.apple.com", "PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）"),
     ("DOMAIN-SUFFIX", "ropes.apple.com", "PCC ROPES 隐私推理传输网关"),
     ("DOMAIN", "mask-api.icloud.com", "PCC / 专用代理匿名令牌签发"),
@@ -117,6 +118,7 @@ FAKE_IP_FILTER_CLASH = [
     "+.smoot.apple.com",
     "+.push.apple.com",
     "gspe1-ssl.ls.apple.com",
+    "api-siri-prod.apple.com",
     "+.issuer.apple.com",
     "+.ropes.apple.com",
     "mask-api.icloud.com",
@@ -251,7 +253,7 @@ def render_loon_plugin() -> str:
         f"#!author = Kianuni[{REPO_URL}]",
         f"#!homepage = {REPO_URL}",
         "#!system = iOS, iPadOS, macOS",
-        "#!date = 2026-11-19",
+        "#!date = 2026-12-12",
         f"#!version = {VERSION}",
         "",
         "[General]",

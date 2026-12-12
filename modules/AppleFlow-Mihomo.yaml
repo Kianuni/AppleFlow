@@ -12,6 +12,7 @@ dns:
     - "+.smoot.apple.com"
     - "+.push.apple.com"
     - "gspe1-ssl.ls.apple.com"
+    - "api-siri-prod.apple.com"
     - "+.issuer.apple.com"
     - "+.ropes.apple.com"
     - "mask-api.icloud.com"

@@ -4,7 +4,7 @@
  */
 
 export const APPLEFLOW_META = {
-  version: "1.0.1",
+  version: "1.0.2",
   repoUrl: "https://github.com/Kianuni/AppleFlow",
   rawBase: "https://raw.githubusercontent.com/Kianuni/AppleFlow/main",
   pagesUrl: "https://kianuni.github.io/AppleFlow/",
@@ -20,6 +20,7 @@ export const RULE_BUNDLES = {
   ],
   applePCC: [
     { type: "DOMAIN", value: "gspe1-ssl.ls.apple.com", noteZh: "Apple 智能区域与定位准入校验（禁 MitM）", noteEn: "Geo-eligibility check (never MitM on iOS 27.2+)" },
+    { type: "DOMAIN", value: "api-siri-prod.apple.com", noteZh: "iOS 27+ 在线 Siri AI 云端推理接口", noteEn: "iOS 27+ online Siri AI cloud endpoint" },
     { type: "DOMAIN-SUFFIX", value: "issuer.apple.com", noteZh: "PCC 盲签名令牌签发（inference / waitlist）", noteEn: "PCC blind signature token issuer (inference / waitlist)" },
     { type: "DOMAIN-SUFFIX", value: "ropes.apple.com", noteZh: "PCC ROPES 隐私推理网关", noteEn: "PCC ROPES inference gateway" },
     { type: "DOMAIN", value: "mask-api.icloud.com", noteZh: "PCC 匿名令牌签发", noteEn: "PCC anonymous token issuer" },
@@ -98,6 +99,7 @@ export const CLASH_FAKE_IP_FILTER = [
   "+.smoot.apple.com",
   "+.push.apple.com",
   "gspe1-ssl.ls.apple.com",
+  "api-siri-prod.apple.com",
   "+.issuer.apple.com",
   "+.ropes.apple.com",
   "mask-api.icloud.com",
@@ -188,7 +190,7 @@ export function generateClientConfig({
         : `#!desc = 零 MitM Apple 智能与中文 Siri 分流 — 导入插件后请在 Loon 插件详情页将策略绑定至「${p}」`,
       `#!homepage = ${APPLEFLOW_META.pagesUrl}`,
       `#!system = iOS, iPadOS, macOS`,
-      `#!date = 2026-11-19`,
+      `#!date = 2026-12-12`,
       `#!version = ${APPLEFLOW_META.version}`,
       "",
       "[General]",
@@ -1094,8 +1096,8 @@ export const STANDALONE_RULESETS = [
     titleEn: "Apple-PCC · Private Cloud Compute & High-Quality Clean Up",
     badgeZh: "走美区 AI 策略（置顶于 Apple_All 前）",
     badgeEn: "Route to US Proxy (Above Apple_All)",
-    descZh: "涵盖 gspe1-ssl 准入、issuer.apple.com 盲签名签发、ropes.apple.com、mask*.icloud.com、app.apple.com（相册高质量消除）与 apple-relay.* 中继。",
-    descEn: "Covers gspe1-ssl, issuer.apple.com, ropes.apple.com, mask*.icloud.com, app.apple.com (High-Quality Clean Up) & apple-relay.*.",
+    descZh: "涵盖 gspe1-ssl 准入、api-siri-prod.apple.com（在线 Siri AI）、issuer.apple.com 盲签名签发、ropes.apple.com、mask*.icloud.com、app.apple.com（相册高质量消除）与 apple-relay.* 中继。",
+    descEn: "Covers gspe1-ssl, api-siri-prod.apple.com (online Siri AI), issuer.apple.com, ropes.apple.com, mask*.icloud.com, app.apple.com (High-Quality Clean Up) & apple-relay.*.",
   },
   {
     id: "Apple-AI-Ext",

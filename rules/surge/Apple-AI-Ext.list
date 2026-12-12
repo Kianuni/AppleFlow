@@ -1,7 +1,7 @@
 # AppleFlow — Siri ChatGPT Extension & Visual Intelligence
 # Siri 外部大模型扩展与相机视觉智能 Google 识图接口
 # Homepage: https://kianuni.github.io/AppleFlow/
-# Version: 1.0.1
+# Version: 1.0.2
 
 DOMAIN-SUFFIX,openai.com // Siri ChatGPT 扩展核心接口
 DOMAIN-SUFFIX,chatgpt.com // Siri ChatGPT 扩展与账户登录

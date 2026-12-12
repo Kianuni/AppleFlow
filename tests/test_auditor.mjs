@@ -328,4 +328,14 @@ rules:
   assert.equal(res.score, 100, `Expected score 100 for generated Loon plugin, got ${res.score}: ${JSON.stringify(res.findings)}`);
 }
 
+// 12. Apple-PCC includes api-siri-prod.apple.com across disk & Web Studio without breaking Siri-Direct checks
+{
+  const webSurgePcc = renderStandaloneRulesetContent("surge", "Apple-PCC", "zh").content;
+  const fileSurgePcc = fs.readFileSync(path.join(rootDir, "rules/surge/Apple-PCC.list"), "utf8");
+  const fileMihomo = fs.readFileSync(path.join(rootDir, "modules/AppleFlow-Mihomo.yaml"), "utf8");
+  assert(webSurgePcc.includes("DOMAIN,api-siri-prod.apple.com"), "Web Apple-PCC missing api-siri-prod.apple.com");
+  assert(fileSurgePcc.includes("DOMAIN,api-siri-prod.apple.com"), "Disk Apple-PCC missing api-siri-prod.apple.com");
+  assert(fileMihomo.includes('"api-siri-prod.apple.com"'), "Mihomo fake-ip-filter missing api-siri-prod.apple.com");
+}
+
 console.log("PASS: All AppleFlow auditor, privacy scrubber & ruleset unit tests passed.");

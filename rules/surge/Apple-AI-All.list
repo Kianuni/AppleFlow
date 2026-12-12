@@ -1,9 +1,10 @@
 # AppleFlow — All-in-One Apple Intelligence & Extensions (PCC + ChatGPT + Lens + Claude)
 # 合并美区总规则集：包含 Apple PCC 隐私云计算与全部外部 AI 扩展，置于 Apple_All 之前并指向美区策略组
 # Homepage: https://kianuni.github.io/AppleFlow/
-# Version: 1.0.1
+# Version: 1.0.2
 
 DOMAIN,gspe1-ssl.ls.apple.com // Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
+DOMAIN,api-siri-prod.apple.com // iOS 27+ 在线 Siri AI 云端推理与编排接口
 DOMAIN-SUFFIX,issuer.apple.com // PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
 DOMAIN-SUFFIX,ropes.apple.com // PCC ROPES 隐私推理传输网关
 DOMAIN,mask-api.icloud.com // PCC / 专用代理匿名令牌签发

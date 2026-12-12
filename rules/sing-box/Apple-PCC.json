@@ -4,6 +4,7 @@
     {
       "domain": [
         "gspe1-ssl.ls.apple.com",
+        "api-siri-prod.apple.com",
         "mask-api.icloud.com",
         "mask.icloud.com",
         "mask-h2.icloud.com",
