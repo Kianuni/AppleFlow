@@ -4,7 +4,7 @@
  */
 
 export const APPLEFLOW_META = {
-  version: "1.0.2",
+  version: "1.0.3",
   repoUrl: "https://github.com/Kianuni/AppleFlow",
   rawBase: "https://raw.githubusercontent.com/Kianuni/AppleFlow/main",
   pagesUrl: "https://kianuni.github.io/AppleFlow/",
@@ -63,6 +63,9 @@ export const RULE_BUNDLES = {
     { type: "DOMAIN-SUFFIX", value: "claude.ai", noteZh: "Claude AI 服务", noteEn: "Claude web/API" },
     { type: "DOMAIN-SUFFIX", value: "claude.com", noteZh: "Claude 官方主域", noteEn: "Claude official domain" },
     { type: "DOMAIN-SUFFIX", value: "claudeusercontent.com", noteZh: "Claude Artifacts 预览沙盒与附件渲染", noteEn: "Claude Artifacts sandbox & attachments" },
+    // xAI / Grok
+    { type: "DOMAIN-SUFFIX", value: "x.ai", noteZh: "xAI / Grok 官方 API 与服务", noteEn: "xAI / Grok official API & services" },
+    { type: "DOMAIN-SUFFIX", value: "grok.com", noteZh: "Grok 网页与客户端服务", noteEn: "Grok web & app" },
   ],
   apnsDirect: [
     { type: "DOMAIN", value: "identity.apple.com", noteZh: "Apple ID 身份认证直连", noteEn: "Apple ID identity direct" },
@@ -1103,12 +1106,12 @@ export const STANDALONE_RULESETS = [
     id: "Apple-AI-Ext",
     bundleKey: "aiExt",
     routeType: "proxy",
-    titleZh: "Apple-AI-Ext · ChatGPT / 视觉智能 / Gemini / Claude 扩展",
-    titleEn: "Apple-AI-Ext · ChatGPT, Visual Lookup, Gemini & Claude",
+    titleZh: "Apple-AI-Ext · ChatGPT / 视觉智能 / Gemini / Claude / Grok 扩展",
+    titleEn: "Apple-AI-Ext · ChatGPT, Visual Lookup, Gemini, Claude & Grok",
     badgeZh: "走美区 AI 策略",
     badgeEn: "Route to US Proxy",
-    descZh: "涵盖 Siri ChatGPT（含 App 高级实时语音 livekit 与 Sora）、视觉智能 Google Lens、锁美区的 Gemini 核心接口以及 Claude（含 claudeusercontent Artifacts 沙盒），已剔除宽泛 googleapis/gstatic 防误伤日常 Google 流量。",
-    descEn: "Covers Siri ChatGPT (incl. Advanced Voice livekit & Sora), Visual Intelligence Lens, US-locked Gemini core APIs, and Claude (incl. claudeusercontent Artifacts), without overbroad googleapis/gstatic rules.",
+    descZh: "涵盖 Siri ChatGPT（含 App 高级实时语音 livekit 与 Sora）、视觉智能 Google Lens、锁美区的 Gemini 核心接口、Claude（含 claudeusercontent Artifacts 沙盒）以及 xAI / Grok，已剔除宽泛 googleapis/gstatic 防误伤日常 Google 流量。",
+    descEn: "Covers Siri ChatGPT (incl. Advanced Voice livekit & Sora), Visual Intelligence Lens, US-locked Gemini core APIs, Claude (incl. claudeusercontent Artifacts), and xAI / Grok, without overbroad googleapis/gstatic rules.",
   },
   {
     id: "Apple-APNs-Direct",
@@ -1135,8 +1138,8 @@ export const COMBINED_RULESET_CARD = {
   qxTitleEn: "AppleFlow-All · Complete All-in-One Filter",
   badgeZh: "合集 · 一条搞定",
   badgeEn: "All-in-One Bundle",
-  descZh: `已合并上方「Apple-PCC + Apple-AI-Ext」全部 ${AI_ALL_COUNT} 条美区域名（PCC 隐私云计算、相册高质量消除、ChatGPT 含实时语音/Sora、Lens 与 Gemini、Claude 含 Artifacts 沙盒），指向美区策略组即可；中文 Siri 仍需保留上方 Siri-Direct 直连。`,
-  descEn: `Combines all ${AI_ALL_COUNT} US proxy rules (Apple-PCC + High-Quality Clean Up + Apple-AI-Ext incl. ChatGPT/Voice/Sora, Lens/Gemini, Claude/Artifacts) into a single subscription URL. Pair with Siri-Direct above for Mandarin Siri.`,
+  descZh: `已合并上方「Apple-PCC + Apple-AI-Ext」全部 ${AI_ALL_COUNT} 条美区域名（PCC 隐私云计算、相册高质量消除、ChatGPT 含实时语音/Sora、Lens 与 Gemini、Claude 含 Artifacts 沙盒、xAI / Grok），指向美区策略组即可；中文 Siri 仍需保留上方 Siri-Direct 直连。`,
+  descEn: `Combines all ${AI_ALL_COUNT} US proxy rules (Apple-PCC + High-Quality Clean Up + Apple-AI-Ext incl. ChatGPT/Voice/Sora, Lens/Gemini, Claude/Artifacts & xAI/Grok) into a single subscription URL. Pair with Siri-Direct above for Mandarin Siri.`,
   qxDescZh: `单文件完整包含 Siri 直连、APNs 直连、Apple PCC（含相册高质量消除）与全部外部 AI 扩展（共 ${QX_ALL_COUNT} 条，已内置 DIRECT 与 AppleAI 分流标签），远程引用这一条即可。`,
   qxDescEn: `Single file containing all ${QX_ALL_COUNT} rules with built-in DIRECT and AppleAI policy tags.`,
 };

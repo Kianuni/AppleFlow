@@ -54,7 +54,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **1. 中文 Siri 强制直连 (`DIRECT`)** | [`rules/surge/Siri-Direct.list`](rules/surge/Siri-Direct.list) | [`rules/clash/Siri-Direct.yaml`](rules/clash/Siri-Direct.yaml) | [`rules/sing-box/Siri-Direct.json`](rules/sing-box/Siri-Direct.json) | [`rules/quantumultx/Siri-Direct.list`](rules/quantumultx/Siri-Direct.list) |
 | **2. Apple PCC 与高质量消除 (`美区`)** | [`rules/surge/Apple-PCC.list`](rules/surge/Apple-PCC.list) | [`rules/clash/Apple-PCC.yaml`](rules/clash/Apple-PCC.yaml) | [`rules/sing-box/Apple-PCC.json`](rules/sing-box/Apple-PCC.json) | [`rules/quantumultx/Apple-PCC.list`](rules/quantumultx/Apple-PCC.list) |
-| **3. ChatGPT / Gemini / Claude 与视觉识图 (`美区`)** | [`rules/surge/Apple-AI-Ext.list`](rules/surge/Apple-AI-Ext.list) | [`rules/clash/Apple-AI-Ext.yaml`](rules/clash/Apple-AI-Ext.yaml) | [`rules/sing-box/Apple-AI-Ext.json`](rules/sing-box/Apple-AI-Ext.json) | [`rules/quantumultx/Apple-AI-Ext.list`](rules/quantumultx/Apple-AI-Ext.list) |
+| **3. ChatGPT / Gemini / Claude / Grok 与视觉识图 (`美区`)** | [`rules/surge/Apple-AI-Ext.list`](rules/surge/Apple-AI-Ext.list) | [`rules/clash/Apple-AI-Ext.yaml`](rules/clash/Apple-AI-Ext.yaml) | [`rules/sing-box/Apple-AI-Ext.json`](rules/sing-box/Apple-AI-Ext.json) | [`rules/quantumultx/Apple-AI-Ext.list`](rules/quantumultx/Apple-AI-Ext.list) |
 | **4. 纯净 APNs 推送 (`DIRECT`，可选)** | [`rules/surge/Apple-APNs-Direct.list`](rules/surge/Apple-APNs-Direct.list) | [`rules/clash/Apple-APNs-Direct.yaml`](rules/clash/Apple-APNs-Direct.yaml) | — | — |
 | **合集：美区 AI 合并总集 (2+3 合并)** | [`rules/surge/Apple-AI-All.list`](rules/surge/Apple-AI-All.list) | [`rules/clash/Apple-AI-All.yaml`](rules/clash/Apple-AI-All.yaml) | [`rules/sing-box/Apple-AI-All.json`](rules/sing-box/Apple-AI-All.json) | [`rules/quantumultx/AppleFlow-All.list`](rules/quantumultx/AppleFlow-All.list) *(含直连全集)* |
 
@@ -81,7 +81,7 @@
 1. **检查规则是否完整并已刷新外部资源（修复 `PrivateCloudComputeError Code=32033`）**：确保已引用本项目的 `AppleFlow` 模块或 `Apple-PCC` / `Apple-AI-All` 规则集（完整包含 `api-siri-prod.apple.com`、`issuer.apple.com`、`ropes.apple.com`、`mask*.icloud.com`、`app.apple.com`、`apple-relay.*`、`gspe1-ssl.ls.apple.com` 且排在 `Apple_All` 之前），并在代理客户端点击一次 **「更新外部资源 (Update External Resources)」**。
 2. **确认美区节点已开启 UDP / QUIC 转发**：PCC OHTTP 强依赖 UDP 443 (QUIC)，请确认节点服务端防火墙已放行 UDP 端口，请求日志中无 `QUIC-BLOCK`（`↓ 0 B`）。
 3. **改完规则后重启一次手机，避免连续狂点重试**：此前若因漏分流触发过 `Code=32033` 或 `Code=1009` 退避，`privatecloudcomputed` 会在内存缓存冷却状态——**关机重启一次手机**即可清空本地缓存；若因短时间高频使用触发苹果服务端频率配额，停手等待数小时自动恢复即可。
-4. **关于国行设备在 `iOS 27.3 beta 1` 下的限制**：`27.3 beta 1` 新增了本地硬件机型码非缓存校验（`Eligibility returned no CN region policy on a CH region code device`），发网前即在本地拦截，需保持在 `iOS 27.0 – 27.2.1` 或等待苹果后续测试版调整。
+4. **关于国行设备在 `iOS 27.3` 下的硬件与版本边界**：`27.3 beta 1` 新增了本地硬件机型码非缓存校验（`Eligibility returned no CN region policy on a CH region code device`），发网前即在本地拦截；而 `27.3 beta 2+` 与 **`27.3 正式版`（Build `24C69`）** 已封堵 `worse_query` 并对国行（`CH/A`）切换为本土千问 AI 策略。需要完整海外版 Apple 智能与 PCC 的国行设备请保持在 `iOS 27.0 – 27.2.1`（外版设备升至 `27.3 正式版` 不受影响，可继续搭配 AppleFlow 使用）。
 
 ---
 

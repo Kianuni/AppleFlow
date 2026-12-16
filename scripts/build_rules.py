@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_RAW = "https://raw.githubusercontent.com/Kianuni/AppleFlow/main"
 HOMEPAGE = "https://kianuni.github.io/AppleFlow/"
 REPO_URL = "https://github.com/Kianuni/AppleFlow"
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 # 1. Siri & Mandarin Call Screening — MUST go DIRECT with real IP (never proxy, never Fake-IP)
 SIRI_DIRECT_RULES: list[tuple[str, str, str]] = [
@@ -51,7 +51,7 @@ APPLE_PCC_RULES: list[tuple[str, str, str]] = [
     ("DOMAIN-SUFFIX", "cp4.cloudflare.com", "Apple 隐私中继辅助端点"),
 ]
 
-# 3. Siri External AI Extensions, Visual Intelligence & Major AI Suites (OpenAI + Lens/Gemini + Claude)
+# 3. Siri External AI Extensions, Visual Intelligence & Major AI Suites (OpenAI + Lens/Gemini + Claude + xAI/Grok)
 APPLE_AI_EXT_RULES: list[tuple[str, str, str]] = [
     # OpenAI / ChatGPT / Advanced Voice / Sora
     ("DOMAIN-SUFFIX", "openai.com", "Siri ChatGPT 扩展核心接口"),
@@ -81,6 +81,9 @@ APPLE_AI_EXT_RULES: list[tuple[str, str, str]] = [
     ("DOMAIN-SUFFIX", "claude.ai", "Claude AI 服务"),
     ("DOMAIN-SUFFIX", "claude.com", "Claude 官方主域"),
     ("DOMAIN-SUFFIX", "claudeusercontent.com", "Claude Artifacts 预览沙盒与附件渲染"),
+    # xAI / Grok
+    ("DOMAIN-SUFFIX", "x.ai", "xAI / Grok 官方 API 与服务"),
+    ("DOMAIN-SUFFIX", "grok.com", "Grok 网页与客户端服务"),
 ]
 
 # 4. Clean APNs & Apple ID Identity Direct Rules (without akadns.net over-matching)
@@ -253,7 +256,7 @@ def render_loon_plugin() -> str:
         f"#!author = Kianuni[{REPO_URL}]",
         f"#!homepage = {REPO_URL}",
         "#!system = iOS, iPadOS, macOS",
-        "#!date = 2026-12-12",
+        "#!date = 2026-12-16",
         f"#!version = {VERSION}",
         "",
         "[General]",
@@ -418,7 +421,7 @@ def expected_outputs() -> dict[Path, str]:
             APNS_DIRECT_RULES,
         ),
         ROOT / "rules/surge/Apple-AI-All.list": render_surge_list(
-            "All-in-One Apple Intelligence & Extensions (PCC + ChatGPT + Lens + Claude)",
+            "All-in-One Apple Intelligence & Extensions (PCC + ChatGPT + Lens + Claude + Grok)",
             "合并美区总规则集：包含 Apple PCC 隐私云计算与全部外部 AI 扩展，置于 Apple_All 之前并指向美区策略组",
             ai_all_rules,
         ),

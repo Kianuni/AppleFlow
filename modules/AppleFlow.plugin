@@ -4,8 +4,8 @@
 #!author = Kianuni[https://github.com/Kianuni/AppleFlow]
 #!homepage = https://github.com/Kianuni/AppleFlow
 #!system = iOS, iPadOS, macOS
-#!date = 2026-12-12
-#!version = 1.0.2
+#!date = 2026-12-16
+#!version = 1.0.3
 
 [General]
 skip-proxy = guzzoni.apple.com
@@ -61,3 +61,5 @@ DOMAIN-SUFFIX, anthropic.com, PROXY
 DOMAIN-SUFFIX, claude.ai, PROXY
 DOMAIN-SUFFIX, claude.com, PROXY
 DOMAIN-SUFFIX, claudeusercontent.com, PROXY
+DOMAIN-SUFFIX, x.ai, PROXY
+DOMAIN-SUFFIX, grok.com, PROXY

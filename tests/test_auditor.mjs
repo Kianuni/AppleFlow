@@ -261,6 +261,8 @@ rules:
     "sora.com",
     "claudeusercontent.com",
     "claude.com",
+    "x.ai",
+    "grok.com",
     "lens.google.com",
     "gemini.google.com",
     "generativelanguage.googleapis.com",

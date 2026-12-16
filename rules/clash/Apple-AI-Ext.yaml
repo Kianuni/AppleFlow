@@ -26,3 +26,5 @@ payload:
   - DOMAIN-SUFFIX,claude.ai # Claude AI 服务
   - DOMAIN-SUFFIX,claude.com # Claude 官方主域
   - DOMAIN-SUFFIX,claudeusercontent.com # Claude Artifacts 预览沙盒与附件渲染
+  - DOMAIN-SUFFIX,x.ai # xAI / Grok 官方 API 与服务
+  - DOMAIN-SUFFIX,grok.com # Grok 网页与客户端服务

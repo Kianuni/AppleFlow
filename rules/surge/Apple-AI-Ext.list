@@ -1,7 +1,7 @@
 # AppleFlow — Siri ChatGPT Extension & Visual Intelligence
 # Siri 外部大模型扩展与相机视觉智能 Google 识图接口
 # Homepage: https://kianuni.github.io/AppleFlow/
-# Version: 1.0.2
+# Version: 1.0.3
 
 DOMAIN-SUFFIX,openai.com // Siri ChatGPT 扩展核心接口
 DOMAIN-SUFFIX,chatgpt.com // Siri ChatGPT 扩展与账户登录
@@ -28,3 +28,5 @@ DOMAIN-SUFFIX,anthropic.com // Claude / Xcode Intelligence 扩展
 DOMAIN-SUFFIX,claude.ai // Claude AI 服务
 DOMAIN-SUFFIX,claude.com // Claude 官方主域
 DOMAIN-SUFFIX,claudeusercontent.com // Claude Artifacts 预览沙盒与附件渲染
+DOMAIN-SUFFIX,x.ai // xAI / Grok 官方 API 与服务
+DOMAIN-SUFFIX,grok.com // Grok 网页与客户端服务

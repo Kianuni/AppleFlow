@@ -1,7 +1,7 @@
-# AppleFlow — All-in-One Apple Intelligence & Extensions (PCC + ChatGPT + Lens + Claude)
+# AppleFlow — All-in-One Apple Intelligence & Extensions (PCC + ChatGPT + Lens + Claude + Grok)
 # 合并美区总规则集：包含 Apple PCC 隐私云计算与全部外部 AI 扩展，置于 Apple_All 之前并指向美区策略组
 # Homepage: https://kianuni.github.io/AppleFlow/
-# Version: 1.0.2
+# Version: 1.0.3
 
 DOMAIN,gspe1-ssl.ls.apple.com // Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
 DOMAIN,api-siri-prod.apple.com // iOS 27+ 在线 Siri AI 云端推理与编排接口
@@ -42,3 +42,5 @@ DOMAIN-SUFFIX,anthropic.com // Claude / Xcode Intelligence 扩展
 DOMAIN-SUFFIX,claude.ai // Claude AI 服务
 DOMAIN-SUFFIX,claude.com // Claude 官方主域
 DOMAIN-SUFFIX,claudeusercontent.com // Claude Artifacts 预览沙盒与附件渲染
+DOMAIN-SUFFIX,x.ai // xAI / Grok 官方 API 与服务
+DOMAIN-SUFFIX,grok.com // Grok 网页与客户端服务

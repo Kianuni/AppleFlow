@@ -192,9 +192,10 @@
           </div>
 
           <div class="symptom-card">
-            <h3>国行设备在 iOS 27.3 beta 1 下部分 AI 瞬报</h3>
+            <h3>国行设备在 iOS 27.3 下的硬件限制与版本边界</h3>
             <ul>
-              <li><strong>硬件级非缓存校验（非网络问题）</strong>：<code>27.3 beta 1</code> 新增 <code>Eligibility returned no CN region policy on a CH region code device</code>，相机 Siri 与云端照片接口在发网前即被系统本地拒单。</li>
+              <li><strong><code>27.3 beta 1</code> 硬件级非缓存校验（非网络问题）</strong>：<code>27.3 beta 1</code> 新增 <code>Eligibility returned no CN region policy on a CH region code device</code>，相机 Siri 与云端照片接口在发网前即被系统本地拒单。</li>
+              <li><strong><code>27.3 beta 2+</code> 与 <code>27.3 正式版 (24C69)</code></strong>：已封堵 <code>worse_query</code>，且国行（<code>CH/A</code>）正式切换为本土千问 AI 策略；AppleFlow 零 MitM 方案面向外版设备及停留在 <code>27.0–27.2.1</code> 的已解锁国行设备。</li>
               <li><strong>外区商店账号检查</strong>：若在 <code>27.0–27.2.1</code> 瞬报，请检查媒体与购买项目是否已登录<strong>外区 App Store 账号</strong>（iCloud 主账号可留国区）。</li>
             </ul>
           </div>

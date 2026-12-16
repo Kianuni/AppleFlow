@@ -2,6 +2,16 @@
 
 All notable changes to **AppleFlow** are documented in this file.
 
+## [v1.0.3](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.3) — 2026-12-16
+
+### 分流规则与文档更新 (Routing Rules & Docs)
+- **补齐 `Apple-AI-Ext` 的 xAI / Grok 域名**：在 `Apple-AI-Ext`、`Apple-AI-All`、`AppleFlow-All`、7 大客户端模块与在线工作台同步新增 `DOMAIN-SUFFIX,x.ai` 与 `DOMAIN-SUFFIX,grok.com`。
+- **更新 `iOS 27.3 正式版 (24C69)` 边界说明**：明确外版设备可继续正常使用 AppleFlow；国行（`CH/A`）在 `27.3 beta 2+` 与 `27.3 正式版` 已封堵 `worse_query` 并切入本土千问策略，需完整海外版 Apple 智能 / PCC 的国行设备请停留在 `iOS 27.0 – 27.2.1`。
+
+**Full Changelog**: https://github.com/Kianuni/AppleFlow/compare/v1.0.2...v1.0.3
+
+---
+
 ## [v1.0.2](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.2) — 2026-12-12
 
 ### 分流规则升级 (Routing Rules)
