@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  RULE_BUNDLES,
   auditConfig,
   generateClientConfig,
   generateRulesetSnippet,
@@ -338,6 +339,100 @@ rules:
   assert(webSurgePcc.includes("DOMAIN,api-siri-prod.apple.com"), "Web Apple-PCC missing api-siri-prod.apple.com");
   assert(fileSurgePcc.includes("DOMAIN,api-siri-prod.apple.com"), "Disk Apple-PCC missing api-siri-prod.apple.com");
   assert(fileMihomo.includes('"api-siri-prod.apple.com"'), "Mihomo fake-ip-filter missing api-siri-prod.apple.com");
+}
+
+// 13. Full 1-to-1 contract parity between single-source docs/rules-data.js and generated disk files
+{
+  const extractRuleKeys = (text, format) => {
+    const out = [];
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.replace(/\s*(?:\/\/|#).*$/, "").trim();
+      if (!line) continue;
+      if (format === "clash") {
+        if (!line.startsWith("- ")) continue;
+        const parts = line.slice(2).split(",").map((s) => s.trim());
+        out.push(`${parts[0]},${parts[1]}`);
+      } else if (format === "qx") {
+        const parts = line.split(",").map((s) => s.trim());
+        if (parts.length < 3) continue;
+        const map = { HOST: "DOMAIN", "HOST-SUFFIX": "DOMAIN-SUFFIX", "HOST-KEYWORD": "DOMAIN-KEYWORD", "IP-CIDR": "IP-CIDR", "IP6-CIDR": "IP-CIDR6" };
+        out.push(`${map[parts[0]] || parts[0]},${parts[1]}`);
+      } else {
+        const parts = line.split(",").map((s) => s.trim());
+        if (parts.length < 2) continue;
+        out.push(`${parts[0]},${parts[1]}`);
+      }
+    }
+    return out;
+  };
+
+  const pairs = [
+    ["Siri-Direct", RULE_BUNDLES.siriDirect],
+    ["Apple-PCC", RULE_BUNDLES.applePCC],
+    ["Apple-AI-Ext", RULE_BUNDLES.aiExt],
+    ["Apple-APNs-Direct", RULE_BUNDLES.apnsDirect],
+    ["Apple-AI-All", [...RULE_BUNDLES.applePCC, ...RULE_BUNDLES.aiExt]],
+  ];
+
+  for (const [name, rules] of pairs) {
+    const expected = rules.map((r) => `${r.type},${r.value}`);
+    const surgeDisk = extractRuleKeys(fs.readFileSync(path.join(rootDir, `rules/surge/${name}.list`), "utf8"), "surge");
+    assert.deepEqual(surgeDisk, expected, `Surge rules/${name}.list drifted from docs/rules-data.js`);
+
+    const clashDisk = extractRuleKeys(fs.readFileSync(path.join(rootDir, `rules/clash/${name}.yaml`), "utf8"), "clash");
+    assert.deepEqual(clashDisk, expected, `Clash rules/${name}.yaml drifted from docs/rules-data.js`);
+
+    if (name !== "Apple-APNs-Direct") {
+      const qxDisk = extractRuleKeys(fs.readFileSync(path.join(rootDir, `rules/quantumultx/${name}.list`), "utf8"), "qx");
+      assert.deepEqual(qxDisk, expected, `Quantumult X rules/${name}.list drifted from docs/rules-data.js`);
+
+      const sbJson = JSON.parse(fs.readFileSync(path.join(rootDir, `rules/sing-box/${name}.json`), "utf8"));
+      const r0 = sbJson.rules[0] || {};
+      const sbCount =
+        (r0.domain?.length || 0) +
+        (r0.domain_suffix?.length || 0) +
+        (r0.domain_keyword?.length || 0) +
+        (r0.ip_cidr?.length || 0);
+      assert.equal(sbCount, expected.length, `Sing-box rules/${name}.json rule count drifted from docs/rules-data.js`);
+    }
+  }
+}
+
+// 14. Web Studio static security hygiene (zero HTML-sink XSS, strict CSP covering every probe origin)
+{
+  for (const file of ["docs/app.js", "docs/auditor.js", "docs/rules-data.js"]) {
+    const src = fs.readFileSync(path.join(rootDir, file), "utf8");
+    const nonEmptyInnerHtml = src.match(/\.innerHTML\s*=(?!\s*(?:""|'')\s*;)/g);
+    assert.equal(nonEmptyInnerHtml, null, `${file} must never assign non-empty HTML to innerHTML`);
+    assert(!/\.(?:outerHTML|insertAdjacentHTML)\b/.test(src), `${file} must not use outerHTML / insertAdjacentHTML`);
+    assert(!/\b(?:document\.write|eval)\s*\(/.test(src), `${file} must not use document.write / eval`);
+    assert(!/\bnew\s+Function\s*\(/.test(src), `${file} must not construct dynamic functions`);
+  }
+
+  const html = fs.readFileSync(path.join(rootDir, "docs/index.html"), "utf8");
+  const cspMatch = html.match(/http-equiv="Content-Security-Policy"[\s\S]*?content="([^"]+)"/i);
+  assert(cspMatch, "docs/index.html must declare a Content-Security-Policy meta tag");
+  const csp = cspMatch[1];
+  assert(csp.includes("script-src 'self'"), "CSP must lock script-src to 'self'");
+  assert(csp.includes("object-src 'none'"), "CSP must forbid plugins via object-src 'none'");
+  assert(!csp.includes("frame-ancestors"), "Meta CSP must not include frame-ancestors (ignored in <meta>)");
+
+  const connectMatch = csp.match(/connect-src\s+([^;]+)/i);
+  assert(connectMatch, "CSP must explicitly restrict connect-src");
+  const allowedOrigins = new Set(connectMatch[1].trim().split(/\s+/));
+
+  const appSrc = fs.readFileSync(path.join(rootDir, "docs/app.js"), "utf8");
+  // Extract every fetchable probe origin (excluding the BROKEN_DEMO sample config text and copyable curl tip)
+  const probeUrls = [
+    ...(appSrc.match(/urls:\s*\[[^\]]+\]/g) || []).flatMap((m) => m.match(/https:\/\/[^"'`\s]+/g) || []),
+    ...(appSrc.match(/PROBE_TARGETS\s*=\s*\[[\s\S]*?\];/g) || []).flatMap((m) => m.match(/https:\/\/[^"'`\s]+/g) || []),
+    ...(appSrc.match(/fetch\(`https:\/\/[^`]+`/g) || []).map((m) => m.slice(7, -1)),
+  ];
+  assert(probeUrls.length >= 10, `Expected at least 10 probe URLs in docs/app.js, found ${probeUrls.length}`);
+  for (const rawUrl of probeUrls) {
+    const origin = new URL(rawUrl.replace(/\$\{[^}]+\}/g, "0")).origin;
+    assert(allowedOrigins.has(origin), `CSP connect-src is missing probe origin ${origin} (from ${rawUrl})`);
+  }
 }
 
 console.log("PASS: All AppleFlow auditor, privacy scrubber & ruleset unit tests passed.");

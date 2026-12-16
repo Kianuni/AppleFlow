@@ -3,117 +3,19 @@
  * Works identically in Browser ES Modules and Node.js test suites.
  */
 
-export const APPLEFLOW_META = {
-  version: "1.0.3",
-  repoUrl: "https://github.com/Kianuni/AppleFlow",
-  rawBase: "https://raw.githubusercontent.com/Kianuni/AppleFlow/main",
-  pagesUrl: "https://kianuni.github.io/AppleFlow/",
+import {
+  APPLEFLOW_META,
+  RULE_BUNDLES,
+  REAL_IP_LIST,
+  CLASH_FAKE_IP_FILTER,
+} from "./rules-data.js";
+
+export {
+  APPLEFLOW_META,
+  RULE_BUNDLES,
+  REAL_IP_LIST,
+  CLASH_FAKE_IP_FILTER,
 };
-
-export const RULE_BUNDLES = {
-  siriDirect: [
-    { type: "DOMAIN-SUFFIX", value: "guzzoni.apple.com", noteZh: "Siri 与普通话来电筛选主网关（严禁代理/Fake-IP）", noteEn: "Siri & Mandarin Call Screening core gateway (MUST go DIRECT)" },
-    { type: "DOMAIN-SUFFIX", value: "siri.apple.com", noteZh: "Siri 语音核心域", noteEn: "Siri voice core domain" },
-    { type: "DOMAIN", value: "dejavu.apple.com", noteZh: "Siri 语音识别辅助", noteEn: "Siri speech helper" },
-    { type: "DOMAIN", value: "sequoia.apple.com", noteZh: "Siri 自然语言服务", noteEn: "Siri NL service" },
-    { type: "DOMAIN-SUFFIX", value: "smoot.apple.com", noteZh: "Spotlight / Siri 搜索建议", noteEn: "Spotlight / Siri suggestions" },
-  ],
-  applePCC: [
-    { type: "DOMAIN", value: "gspe1-ssl.ls.apple.com", noteZh: "Apple 智能区域与定位准入校验（禁 MitM）", noteEn: "Geo-eligibility check (never MitM on iOS 27.2+)" },
-    { type: "DOMAIN", value: "api-siri-prod.apple.com", noteZh: "iOS 27+ 在线 Siri AI 云端推理接口", noteEn: "iOS 27+ online Siri AI cloud endpoint" },
-    { type: "DOMAIN-SUFFIX", value: "issuer.apple.com", noteZh: "PCC 盲签名令牌签发（inference / waitlist）", noteEn: "PCC blind signature token issuer (inference / waitlist)" },
-    { type: "DOMAIN-SUFFIX", value: "ropes.apple.com", noteZh: "PCC ROPES 隐私推理网关", noteEn: "PCC ROPES inference gateway" },
-    { type: "DOMAIN", value: "mask-api.icloud.com", noteZh: "PCC 匿名令牌签发", noteEn: "PCC anonymous token issuer" },
-    { type: "DOMAIN", value: "mask.icloud.com", noteZh: "PCC OHTTP 盲化网关", noteEn: "PCC OHTTP gateway" },
-    { type: "DOMAIN", value: "mask-h2.icloud.com", noteZh: "PCC OHTTP HTTP/2 回退网关", noteEn: "PCC OHTTP H2 fallback" },
-    { type: "DOMAIN", value: "ss-cleanup-proxy-prod.us-east-1m.app.apple.com", noteZh: "相册高质量消除云端推理节点", noteEn: "Photos High-Quality Clean Up endpoint" },
-    { type: "DOMAIN-SUFFIX", value: "app.apple.com", noteZh: "相册高质量消除与生成式服务接口", noteEn: "Photos High-Quality Clean Up & generative services" },
-    { type: "DOMAIN-SUFFIX", value: "apple-relay.apple.com", noteZh: "PCC 隐私云计算中继（勿拦 UDP 443 / QUIC）", noteEn: "PCC OHTTP relay (do not block UDP 443 / QUIC)" },
-    { type: "DOMAIN-SUFFIX", value: "apple-relay.cloudflare.com", noteZh: "PCC Cloudflare 中继", noteEn: "PCC Cloudflare relay" },
-    { type: "DOMAIN-SUFFIX", value: "apple-relay.fastly-edge.com", noteZh: "PCC Fastly 中继", noteEn: "PCC Fastly relay" },
-    { type: "DOMAIN-SUFFIX", value: "apple-relay.akamaized.net", noteZh: "PCC Akamai 中继", noteEn: "PCC Akamai relay" },
-    { type: "DOMAIN-SUFFIX", value: "cp4.cloudflare.com", noteZh: "Apple 隐私中继辅助端点", noteEn: "Apple relay helper endpoint" },
-  ],
-  aiExt: [
-    // OpenAI / ChatGPT / Advanced Voice / Sora
-    { type: "DOMAIN-SUFFIX", value: "openai.com", noteZh: "Siri ChatGPT 扩展核心接口", noteEn: "Siri ChatGPT extension API" },
-    { type: "DOMAIN-SUFFIX", value: "chatgpt.com", noteZh: "Siri ChatGPT 扩展与账户登录", noteEn: "Siri ChatGPT auth & multimodal" },
-    { type: "DOMAIN-SUFFIX", value: "chat.com", noteZh: "ChatGPT 官方短域名", noteEn: "ChatGPT official short domain" },
-    { type: "DOMAIN-SUFFIX", value: "sora.com", noteZh: "OpenAI Sora 视频生成服务", noteEn: "OpenAI Sora video generation" },
-    { type: "DOMAIN-SUFFIX", value: "oaistatic.com", noteZh: "OpenAI 静态资源", noteEn: "OpenAI static assets" },
-    { type: "DOMAIN-SUFFIX", value: "oaiusercontent.com", noteZh: "ChatGPT 生图与多模态附件", noteEn: "ChatGPT image & multimodal assets" },
-    { type: "DOMAIN-SUFFIX", value: "oaistatsig.com", noteZh: "OpenAI 客户端特性开关校验", noteEn: "OpenAI client feature flags" },
-    { type: "DOMAIN-SUFFIX", value: "openai.com.cdn.cloudflare.net", noteZh: "OpenAI Cloudflare 边缘加速", noteEn: "OpenAI Cloudflare edge CDN" },
-    { type: "DOMAIN", value: "openai-api.arkoselabs.com", noteZh: "OpenAI 安全校验", noteEn: "OpenAI verification" },
-    { type: "DOMAIN-SUFFIX", value: "chatgpt.livekit.cloud", noteZh: "ChatGPT 高级实时语音 WebRTC 信令", noteEn: "ChatGPT Advanced Voice LiveKit signaling" },
-    { type: "DOMAIN-SUFFIX", value: "host.livekit.cloud", noteZh: "ChatGPT 高级实时语音媒体节点", noteEn: "ChatGPT Advanced Voice LiveKit media" },
-    { type: "DOMAIN-SUFFIX", value: "turn.livekit.cloud", noteZh: "ChatGPT 高级实时语音 TURN 中继", noteEn: "ChatGPT Advanced Voice LiveKit TURN relay" },
-    // Google Visual Intelligence (Lens) & US-Locked Gemini Core
-    { type: "DOMAIN", value: "lens.google.com", noteZh: "视觉智能 Google Lens 识图入口", noteEn: "Visual Intelligence Google Lens endpoint" },
-    { type: "DOMAIN-SUFFIX", value: "gemini.google.com", noteZh: "Google Gemini 网页与客户端", noteEn: "Google Gemini web & app" },
-    { type: "DOMAIN", value: "gemini.gstatic.com", noteZh: "Google Gemini 专用静态资源", noteEn: "Google Gemini dedicated static assets" },
-    { type: "DOMAIN", value: "generativelanguage.googleapis.com", noteZh: "Google Gemini 生成式 API", noteEn: "Google Gemini Generative Language API" },
-    { type: "DOMAIN", value: "proactivebackend-pa.googleapis.com", noteZh: "Google Gemini App 后端接口", noteEn: "Google Gemini app backend API" },
-    { type: "DOMAIN", value: "robinfrontend-pa.googleapis.com", noteZh: "Google Gemini 助手前端接口", noteEn: "Google Gemini assistant frontend API" },
-    { type: "DOMAIN", value: "aistudio.google.com", noteZh: "Google AI Studio 开发台", noteEn: "Google AI Studio" },
-    { type: "DOMAIN", value: "alkalimakersuite-pa.clients6.google.com", noteZh: "Google AI Studio 核心接口", noteEn: "Google AI Studio core API" },
-    { type: "DOMAIN-SUFFIX", value: "deepmind.google", noteZh: "Google DeepMind 服务", noteEn: "Google DeepMind" },
-    // Anthropic / Claude & Artifacts Sandbox
-    { type: "DOMAIN-SUFFIX", value: "anthropic.com", noteZh: "Claude / Xcode Intelligence 扩展", noteEn: "Anthropic / Xcode Intelligence" },
-    { type: "DOMAIN-SUFFIX", value: "claude.ai", noteZh: "Claude AI 服务", noteEn: "Claude web/API" },
-    { type: "DOMAIN-SUFFIX", value: "claude.com", noteZh: "Claude 官方主域", noteEn: "Claude official domain" },
-    { type: "DOMAIN-SUFFIX", value: "claudeusercontent.com", noteZh: "Claude Artifacts 预览沙盒与附件渲染", noteEn: "Claude Artifacts sandbox & attachments" },
-    // xAI / Grok
-    { type: "DOMAIN-SUFFIX", value: "x.ai", noteZh: "xAI / Grok 官方 API 与服务", noteEn: "xAI / Grok official API & services" },
-    { type: "DOMAIN-SUFFIX", value: "grok.com", noteZh: "Grok 网页与客户端服务", noteEn: "Grok web & app" },
-  ],
-  apnsDirect: [
-    { type: "DOMAIN", value: "identity.apple.com", noteZh: "Apple ID 身份认证直连", noteEn: "Apple ID identity direct" },
-    { type: "DOMAIN-SUFFIX", value: "push.apple.com", noteZh: "APNs 推送直连", noteEn: "APNs push direct" },
-    { type: "DOMAIN-KEYWORD", value: "apple.com.edgekey.net", noteZh: "Apple Akamai 边缘直连", noteEn: "Apple Akamai edge direct" },
-    { type: "IP-CIDR", value: "17.249.0.0/16", noteZh: "APNs IPv4", noteEn: "APNs IPv4" },
-    { type: "IP-CIDR", value: "17.252.0.0/16", noteZh: "APNs IPv4", noteEn: "APNs IPv4" },
-    { type: "IP-CIDR", value: "17.57.144.0/22", noteZh: "APNs IPv4", noteEn: "APNs IPv4" },
-    { type: "IP-CIDR", value: "17.188.128.0/18", noteZh: "APNs IPv4", noteEn: "APNs IPv4" },
-    { type: "IP-CIDR", value: "17.188.20.0/23", noteZh: "APNs IPv4", noteEn: "APNs IPv4" },
-    { type: "IP-CIDR6", value: "2403:300:a42::/48", noteZh: "Apple APNs IPv6 号段", noteEn: "APNs IPv6" },
-    { type: "IP-CIDR6", value: "2403:300:a51::/48", noteZh: "Apple APNs IPv6 号段", noteEn: "APNs IPv6" },
-    { type: "IP-CIDR6", value: "2620:149:a44::/48", noteZh: "Apple APNs IPv6 号段", noteEn: "APNs IPv6" },
-    { type: "IP-CIDR6", value: "2a01:b740:a42::/48", noteZh: "Apple APNs IPv6 号段", noteEn: "APNs IPv6" },
-  ],
-};
-
-export const REAL_IP_LIST = [
-  "guzzoni.apple.com",
-  "*.guzzoni.apple.com",
-  "*.siri.apple.com",
-  "dejavu.apple.com",
-  "sequoia.apple.com",
-  "*.smoot.apple.com",
-  "*.push.apple.com",
-];
-
-export const CLASH_FAKE_IP_FILTER = [
-  "guzzoni.apple.com",
-  "+.guzzoni.apple.com",
-  "+.siri.apple.com",
-  "dejavu.apple.com",
-  "sequoia.apple.com",
-  "+.smoot.apple.com",
-  "+.push.apple.com",
-  "gspe1-ssl.ls.apple.com",
-  "api-siri-prod.apple.com",
-  "+.issuer.apple.com",
-  "+.ropes.apple.com",
-  "mask-api.icloud.com",
-  "mask.icloud.com",
-  "mask-h2.icloud.com",
-  "+.app.apple.com",
-  "+.apple-relay.apple.com",
-  "+.apple-relay.cloudflare.com",
-  "+.apple-relay.fastly-edge.com",
-  "+.apple-relay.akamaized.net",
-];
 
 function sanitizePolicyName(raw) {
   const cleaned = String(raw || "").replace(/[\r\n#,]/g, "").trim();
