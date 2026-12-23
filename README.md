@@ -37,8 +37,9 @@
 
 | 客户端 | 推荐订阅地址 | 说明 |
 | :--- | :--- | :--- |
-| **Surge 5 / 6（全套推荐）** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule` | 支持模块参数 `Policy` 自定义美区策略组名（默认 `PROXY`） |
+| **Surge 5 / 6（全套推荐 · 26.x ~ 27.3+ 简体 Siri 通用）** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule` | 支持模块参数 `Policy` 自定义美区策略组名（默认 `PROXY`），兼容 `< 27.3` 与 `27.3+` 简体中文 Siri + 来电筛选 |
 | **Surge 5 / 6（核心精简版）** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.sgmodule` | 仅含 Siri 直连 + Apple 原生 PCC，适合自维护 OpenAI/Google 规则的用户 |
+| **Surge 5 / 6（27.3+ 繁体/英文玻璃球 Siri AI & 保留 CH/A 专项）** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-SiriAI-CHA.sgmodule` | 仅限**不用简体中文 Siri**、改繁体（台湾）或英文开启玻璃球 `Siri AI (Beta)`（含仅改 `LL` 保留 `CH/A`）使用，勿与标准版同开 |
 | **Loon** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.plugin` | 规则使用标准 `PROXY`，导入后在插件配置页选择美区策略组 |
 | **Shadowrocket (小火箭)** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.module` | 默认指向 `PROXY` |
 | **Stash** | `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.stoverride` | 自动注入 `fake-ip-filter` 与置顶规则 |
@@ -64,7 +65,7 @@
 
 ## 黄金共存四步法（满血 AI + 中文 Siri + 普通话来电筛选）
 
-1. **硬件准入**：外版机器直接可用；国行（`CH/A`）机器在 `iOS 27.0 – 27.2.1` 下使用 [Erosion-CN](https://github.com/Kianuni/Erosion-CN) 一键配齐并关机冷重启。
+1. **硬件准入**：外版机器在 `iOS 26.0 - 27.3.1+` 下直接可用；国行（`CH/A`）机器在 `iOS 26.0 - 27.4 beta` 下均可使用 [Erosion-CN (`v1.0.12+`)](https://github.com/Kianuni/Erosion-CN) 解锁并关机冷重启（需要包含相册高质量云端消除与扩图的完整海外 PCC 体验建议停留在 `iOS 27.0 - 27.2.1`）。
 2. **语言与地区（切勿把地区改成美国）**：
    - `设置 -> 通用 -> 语言与地区`：首选语言第一项保持**简体中文**，地区设为 **台湾**（设为美国会丢失中文普通话「询问来电原因」来电筛选；留在中国大陆会阻断视觉智能与 AI 翻译）。
    - `设置 -> Apple 智能与 Siri`：Siri 语言保持 **中文（普通话 - 中国大陆）**。
@@ -81,7 +82,11 @@
 1. **检查规则是否完整并已刷新外部资源（修复 `PrivateCloudComputeError Code=32033`）**：确保已引用本项目的 `AppleFlow` 模块或 `Apple-PCC` / `Apple-AI-All` 规则集（完整包含 `api-siri-prod.apple.com`、`issuer.apple.com`、`ropes.apple.com`、`mask*.icloud.com`、`app.apple.com`、`apple-relay.*`、`gspe1-ssl.ls.apple.com` 且排在 `Apple_All` 之前），并在代理客户端点击一次 **「更新外部资源 (Update External Resources)」**。
 2. **确认美区节点已开启 UDP / QUIC 转发**：PCC OHTTP 强依赖 UDP 443 (QUIC)，请确认节点服务端防火墙已放行 UDP 端口，请求日志中无 `QUIC-BLOCK`（`↓ 0 B`）。
 3. **改完规则后重启一次手机，避免连续狂点重试**：此前若因漏分流触发过 `Code=32033` 或 `Code=1009` 退避，`privatecloudcomputed` 会在内存缓存冷却状态——**关机重启一次手机**即可清空本地缓存；若因短时间高频使用触发苹果服务端频率配额，停手等待数小时自动恢复即可。
-4. **关于国行设备在 `iOS 27.3` 下的硬件与版本边界**：`27.3 beta 1` 新增了本地硬件机型码非缓存校验（`Eligibility returned no CN region policy on a CH region code device`），发网前即在本地拦截；而 `27.3 beta 2+` 与 **`27.3 正式版`（Build `24C69`）** 已封堵 `worse_query` 并对国行（`CH/A`）切换为本土千问 AI 策略。需要完整海外版 Apple 智能与 PCC 的国行设备请保持在 `iOS 27.0 – 27.2.1`（外版设备升至 `27.3 正式版` 不受影响，可继续搭配 AppleFlow 使用）。
+4. **关于国行设备在 `< 27.3` 与 `>= 27.3` 下的版本差异与双路线选择**：
+   - **`iOS 27.0 - 27.2.1`（完整海外 PCC 路线）**：配合 `Erosion-CN` 完整改 `LL + LL/A` 与标准版 `AppleFlow-Full`，书写工具、相册高质量消除/扩图、简体中文 Siri + ChatGPT、视觉智能与普通话来电筛选全部可用。
+   - **`iOS 27.3 / 27.3.1+`（`Erosion-CN v1.0.12+` 已恢复解锁支持）**：外版设备一切照常；国行硬件在 `27.3+` 新增本地 `eligibilityd` 策略拦截（发网前即在本地拒绝相册高级云端消除、扩图、构图与相机内 `SIRI` 档位，非代理规则问题，端侧普通消除仍正常），其余功能可按语言习惯二选一：
+     1. **继续用简体中文 Siri + 普通话来电筛选 + 书写工具 / ChatGPT / 跑马灯视觉智能**：继续使用默认标准版 `AppleFlow-Full` 模块即可，与 `27.2.1` 一致兼容；
+     2. **开启繁体中文（台湾）或英文玻璃球 `Siri AI (Beta)` + ChatGPT（支持仅改 `RegionCode = LL`、保留原厂 `CH/A`）**：改用上表中的专项模块 `AppleFlow-SiriAI-CHA.sgmodule`（勿与标准版同开，且不要在其他工具中强开 `SiriMode = 2` 或 `onDeviceSiri`）。
 
 ---
 

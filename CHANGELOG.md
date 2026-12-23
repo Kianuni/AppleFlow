@@ -2,6 +2,17 @@
 
 All notable changes to **AppleFlow** are documented in this file.
 
+## [v1.0.5](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.5) (2026-12-23)
+
+### 双版本兼容拆分与文档同步 (`< 27.3` & `27.3+`)
+- 调整默认通用规则集（`Apple-PCC`、`Apple-AI-All` 及 7 大客户端标准模块）：仅保留对 `< 27.3`（`26.0 - 27.2.1`）与 `27.3+` 双向零副作用的 4 条纯 PCC / 资格备用域（`smp-device-content.apple.com`、`mask-api.fe2.apple-dns.net`、`apple-relay.mask.apple-dns.net`、`apple-carry-relay.cloudflare.com`），从默认通用列表中移出 `gs-loc-cn.apple.com` 与 `bag.itunes.apple.com`，避免影响国内 Wi-Fi 辅助定位与国区 App Store 访问。
+- 新增 `27.3+` 可选专项模块 `modules/AppleFlow-SiriAI-CHA.sgmodule`：专供不使用大陆简体中文 Siri、改为繁体中文（台湾）或英文开启玻璃球 `Siri AI (Beta)`（含仅改 `RegionCode = LL` 保留 `CH/A` 后缀）的场景按需选用，与默认简体中文 Siri 通用模块彻底解耦。
+- 同步更新 `README.md`、`README_EN.md` 与在线工作台说明，覆盖 `Erosion-CN v1.0.12+` 在 `iOS 26.0 - 27.4 beta` 下的双版本兼容用法。
+
+**Full Changelog**: https://github.com/Kianuni/AppleFlow/compare/v1.0.4...v1.0.5
+
+---
+
 ## [v1.0.4](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.4) (2026-12-23)
 
 ### 分流规则更新 (Routing Rules)

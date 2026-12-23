@@ -197,11 +197,11 @@
           </div>
 
           <div class="symptom-card">
-            <h3>国行设备在 iOS 27.3 下的硬件限制与版本边界</h3>
+            <h3>国行设备在 &lt; 27.3 与 27.3+ 下的双版本兼容说明</h3>
             <ul>
-              <li><strong><code>27.3 beta 1</code> 硬件级非缓存校验（非网络问题）</strong>：<code>27.3 beta 1</code> 新增 <code>Eligibility returned no CN region policy on a CH region code device</code>，相机 Siri 与云端照片接口在发网前即被系统本地拒单。</li>
-              <li><strong><code>27.3 beta 2+</code> 与 <code>27.3 正式版 (24C69)</code></strong>：已封堵 <code>worse_query</code>，且国行（<code>CH/A</code>）正式切换为本土千问 AI 策略；AppleFlow 零 MitM 方案面向外版设备及停留在 <code>27.0–27.2.1</code> 的已解锁国行设备。</li>
-              <li><strong>外区商店账号检查</strong>：若在 <code>27.0–27.2.1</code> 瞬报，请检查媒体与购买项目是否已登录<strong>外区 App Store 账号</strong>（iCloud 主账号可留国区）。</li>
+              <li><strong><code>27.0 - 27.2.1</code>（完整海外 PCC）</strong>：配合 <code>Erosion-CN</code> 完整改 <code>LL/A</code> 与标准版 <code>AppleFlow</code>，相册高质量消除/扩图、简体 Siri + ChatGPT 与普通话来电筛选全部可用（默认规则不劫持国内定位与商店流量）。</li>
+              <li><strong><code>27.3 / 27.3.1+</code>（<code>Erosion-CN v1.0.12+</code> 已支持）</strong>：国行主板在 <code>27.3+</code> 发网前本地拦截云端相册高级消除/扩图与相机 <code>SIRI</code> 档位（端侧普通消除正常）；用简体 Siri + ChatGPT 继续订默认模块即可，若改繁体（台湾）/英文开启玻璃球 <code>Siri AI (Beta)</code> 且保留 <code>CH/A</code>，可切换专用模块 <code>AppleFlow-SiriAI-CHA.sgmodule</code>。</li>
+              <li><strong>外区商店账号检查</strong>：若在 <code>27.0 - 27.2.1</code> 瞬报，请检查媒体与购买项目是否已登录<strong>外区 App Store 账号</strong>（iCloud 主账号可留国区）。</li>
             </ul>
           </div>
 
@@ -274,6 +274,6 @@
   </div>
 
   <div id="toast" class="toast">已复制到剪贴板</div>
-  <script type="module" src="./app.js?v=1.0.6"></script>
+  <script type="module" src="./app.js?v=1.0.5"></script>
 </body>
 </html>

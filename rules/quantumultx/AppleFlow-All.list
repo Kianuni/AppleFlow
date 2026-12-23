@@ -24,9 +24,7 @@ IP6-CIDR,2a01:b740:a42::/48,DIRECT // Apple APNs IPv6 号段
 
 # 3. Apple Intelligence PCC & AI Extensions -> AppleAI
 HOST,gspe1-ssl.ls.apple.com,AppleAI // Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
-HOST,gs-loc-cn.apple.com,AppleAI // 保留 CH/A 后缀时的区域定位校验端点
 HOST,api-siri-prod.apple.com,AppleAI // iOS 27+ 在线 Siri AI 云端推理与编排接口
-HOST,bag.itunes.apple.com,AppleAI // 保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）
 HOST-SUFFIX,smp-device-content.apple.com,AppleAI // 设备资格与扩展内容策略配置
 HOST-SUFFIX,issuer.apple.com,AppleAI // PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
 HOST-SUFFIX,ropes.apple.com,AppleAI // PCC ROPES 隐私推理传输网关

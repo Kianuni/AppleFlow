@@ -4,9 +4,7 @@
     {
       "domain": [
         "gspe1-ssl.ls.apple.com",
-        "gs-loc-cn.apple.com",
         "api-siri-prod.apple.com",
-        "bag.itunes.apple.com",
         "mask-api.icloud.com",
         "mask-api.fe2.apple-dns.net",
         "mask.icloud.com",

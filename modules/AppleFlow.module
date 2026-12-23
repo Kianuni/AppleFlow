@@ -13,9 +13,7 @@ DOMAIN,dejavu.apple.com,DIRECT
 DOMAIN,sequoia.apple.com,DIRECT
 DOMAIN-SUFFIX,smoot.apple.com,DIRECT
 DOMAIN,gspe1-ssl.ls.apple.com,PROXY
-DOMAIN,gs-loc-cn.apple.com,PROXY
 DOMAIN,api-siri-prod.apple.com,PROXY
-DOMAIN,bag.itunes.apple.com,PROXY
 DOMAIN-SUFFIX,smp-device-content.apple.com,PROXY
 DOMAIN-SUFFIX,issuer.apple.com,PROXY
 DOMAIN-SUFFIX,ropes.apple.com,PROXY

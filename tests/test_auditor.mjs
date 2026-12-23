@@ -102,10 +102,11 @@ RULE-SET,https://example.com/Apple_All_No_Resolve.list,"🍎 苹果服务"
   assert(res.findings.some((f) => f.id === "pcc-mask-cleanup-tip"));
 }
 
-// 6. Verify all 6 pre-built modules in ../modules exist and are non-empty
+// 6. Verify all 7 pre-built modules in ../modules exist and are non-empty
 for (const modFile of [
   "AppleFlow.sgmodule",
   "AppleFlow-Full.sgmodule",
+  "AppleFlow-SiriAI-CHA.sgmodule",
   "AppleFlow.plugin",
   "AppleFlow.module",
   "AppleFlow.stoverride",
@@ -433,6 +434,34 @@ rules:
     const origin = new URL(rawUrl.replace(/\$\{[^}]+\}/g, "0")).origin;
     assert(allowedOrigins.has(origin), `CSP connect-src is missing probe origin ${origin} (from ${rawUrl})`);
   }
+}
+
+// 15. Dual < 27.3 and 27.3+ compatibility: universal modules avoid CN geo/store side effects while opt-in SiriAI-CHA covers TW/EN Siri AI
+{
+  const fullMod = fs.readFileSync(path.join(rootDir, "modules/AppleFlow-Full.sgmodule"), "utf8");
+  const pccList = fs.readFileSync(path.join(rootDir, "rules/surge/Apple-PCC.list"), "utf8");
+  const siriAiCha = fs.readFileSync(path.join(rootDir, "modules/AppleFlow-SiriAI-CHA.sgmodule"), "utf8");
+
+  for (const universalDomain of [
+    "smp-device-content.apple.com",
+    "mask-api.fe2.apple-dns.net",
+    "apple-relay.mask.apple-dns.net",
+    "apple-carry-relay.cloudflare.com",
+  ]) {
+    assert(fullMod.includes(universalDomain), `AppleFlow-Full.sgmodule missing ${universalDomain}`);
+    assert(pccList.includes(universalDomain), `Apple-PCC.list missing ${universalDomain}`);
+  }
+
+  for (const chaOnlyDomain of ["gs-loc-cn.apple.com", "bag.itunes.apple.com"]) {
+    assert(!fullMod.includes(chaOnlyDomain), `Universal AppleFlow-Full.sgmodule must not proxy ${chaOnlyDomain}`);
+    assert(!pccList.includes(chaOnlyDomain), `Universal Apple-PCC.list must not proxy ${chaOnlyDomain}`);
+    assert(siriAiCha.includes(`DOMAIN,${chaOnlyDomain},{{{Policy}}}`), `AppleFlow-SiriAI-CHA.sgmodule missing ${chaOnlyDomain}`);
+  }
+
+  assert(fullMod.includes("DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT"), "Universal module must keep guzzoni on DIRECT");
+  assert(siriAiCha.includes("DOMAIN-SUFFIX,guzzoni.apple.com,{{{Policy}}}"), "SiriAI-CHA module must route guzzoni to {{{Policy}}}");
+  assert(siriAiCha.includes("DOMAIN,seed.siri.apple.com,{{{Policy}}}"), "SiriAI-CHA module must route seed.siri.apple.com to {{{Policy}}}");
+  assert(!siriAiCha.includes("skip-proxy"), "SiriAI-CHA module must not put guzzoni in skip-proxy");
 }
 
 console.log("PASS: All AppleFlow auditor, privacy scrubber & ruleset unit tests passed.");

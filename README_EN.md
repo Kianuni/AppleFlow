@@ -21,14 +21,15 @@
 **AppleFlow** provides a lightweight, zero-MitM routing rule architecture verified on iOS / macOS 26–27:
 
 1. **Mandarin Siri & Call Screening Stay on Real-IP `DIRECT`**: Keeps `guzzoni.apple.com`, `*.siri.apple.com`, and `*.smoot.apple.com` out of overseas proxies and Fake-IP (`198.18.0.0/15`), preventing Siri connection errors.
-2. **Complete Apple PCC & Photos High-Quality Clean Up Above Catch-All Apple Rules**: Routes `gspe1-ssl.ls.apple.com`, `api-siri-prod.apple.com`, `issuer.apple.com`, `ropes.apple.com`, `mask*.icloud.com`, `app.apple.com`, and `apple-relay.*` through your low-latency US proxy with UDP 443 (`QUIC`) enabled — preventing `PrivateCloudComputeError Code=32033` caused by `Apple_All` direct leaks or `QUIC-BLOCK`.
+2. **Complete Apple PCC & Photos High-Quality Clean Up Above Catch-All Apple Rules**: Routes `gspe1-ssl.ls.apple.com`, `api-siri-prod.apple.com`, `issuer.apple.com`, `ropes.apple.com`, `mask*.icloud.com`, `app.apple.com`, and `apple-relay.*` through your low-latency US proxy with UDP 443 (`QUIC`) enabled, preventing `PrivateCloudComputeError Code=32033` caused by `Apple_All` direct leaks or `QUIC-BLOCK`.
 3. **Zero MitM**: Certificate pinning in iOS 27.2+ breaks MitM on `gspe1-ssl.ls.apple.com`. AppleFlow uses zero scripts and zero MitM certificates.
-4. **iOS 27.3 Final (`24C69`) Compatibility**: Non-Mainland (`LL/A`, `ZA/A`, `J/A`, etc.) devices on iOS 27.3 final continue to work normally with AppleFlow. Mainland (`CH/A`) devices on `iOS 27.3 beta 2+` and `27.3 final` have `worse_query` patched and are routed to China's Qwen AI policy locally — stay on `iOS 27.0 – 27.2.1` for full overseas Apple Intelligence / PCC on `CH/A`.
+4. **Dual Compatibility Across `< 27.3` and `iOS 27.3 / 27.3.1+`**: Standard `AppleFlow` modules preserve full compatibility across `iOS 26.0 - 27.2.1` and `27.3+` (keeping domestic Wi-Fi geolocation and local App Store traffic untouched). Non-Mainland devices work in full on `27.3+`; Mainland (`CH/A`) devices unlocked via [Erosion-CN (`v1.0.12+`)](https://github.com/Kianuni/Erosion-CN) can continue using standard `AppleFlow` for Mandarin Siri + Writing Tools + ChatGPT (note that `27.3+` blocks cloud Photos Clean Up/Outpaint locally on `CH/A` hardware before network transmission), or use the dedicated optional `modules/AppleFlow-SiriAI-CHA.sgmodule` when running Traditional Chinese (Taiwan) / English `Siri AI (Beta)` while retaining `CH/A`.
 5. **Local Auto-Redacting Config Doctor & Exit Region Probe**: Audit your Surge `.conf` or Mihomo / Clash `.yaml` strictly in local browser memory (with automatic proxy credential & subscription URL redaction), and inspect real connected exit regions across split-routing lanes in the [Web Studio](https://kianuni.github.io/AppleFlow/).
 
 ## Quick Subscribe
 
-- **Surge (`AppleFlow-Full.sgmodule`)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule` (supports `#!arguments=Policy:PROXY`)
+- **Surge (`AppleFlow-Full.sgmodule`, Universal 26.x ~ 27.3+ Mandarin Siri)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule` (supports `#!arguments=Policy:PROXY`)
+- **Surge (`AppleFlow-SiriAI-CHA.sgmodule`, Optional 27.3+ `Siri AI Beta` TW/EN & Retained `CH/A`)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-SiriAI-CHA.sgmodule`
 - **Loon (`AppleFlow.plugin`)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.plugin`
 - **Shadowrocket (`AppleFlow.module`)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.module`
 - **Stash (`AppleFlow.stoverride`)**: `https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.stoverride`

@@ -5,7 +5,7 @@
 #!homepage = https://github.com/Kianuni/AppleFlow
 #!system = iOS, iPadOS, macOS
 #!date = 2026-12-23
-#!version = 1.0.4
+#!version = 1.0.5
 
 [General]
 skip-proxy = guzzoni.apple.com
@@ -21,9 +21,7 @@ DOMAIN-SUFFIX, smoot.apple.com, DIRECT
 
 # 2. Apple Intelligence PCC 隐私云计算与区域准入（Loon 插件规则通过 PROXY 自动关联插件页所选策略组）
 DOMAIN, gspe1-ssl.ls.apple.com, PROXY
-DOMAIN, gs-loc-cn.apple.com, PROXY
 DOMAIN, api-siri-prod.apple.com, PROXY
-DOMAIN, bag.itunes.apple.com, PROXY
 DOMAIN-SUFFIX, smp-device-content.apple.com, PROXY
 DOMAIN-SUFFIX, issuer.apple.com, PROXY
 DOMAIN-SUFFIX, ropes.apple.com, PROXY

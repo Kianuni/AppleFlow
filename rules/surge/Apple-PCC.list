@@ -1,12 +1,10 @@
 # AppleFlow — Apple Intelligence Private Cloud Compute (PCC)
 # 必须置于 Apple_All / icloud.com 直连规则之前，走支持 UDP/QUIC 的低延迟美区策略组
 # Homepage: https://kianuni.github.io/AppleFlow/
-# Version: 1.0.4
+# Version: 1.0.5
 
 DOMAIN,gspe1-ssl.ls.apple.com // Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
-DOMAIN,gs-loc-cn.apple.com // 保留 CH/A 后缀时的区域定位校验端点
 DOMAIN,api-siri-prod.apple.com // iOS 27+ 在线 Siri AI 云端推理与编排接口
-DOMAIN,bag.itunes.apple.com // 保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）
 DOMAIN-SUFFIX,smp-device-content.apple.com // 设备资格与扩展内容策略配置
 DOMAIN-SUFFIX,issuer.apple.com // PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
 DOMAIN-SUFFIX,ropes.apple.com // PCC ROPES 隐私推理传输网关

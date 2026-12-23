@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_RAW = "https://raw.githubusercontent.com/Kianuni/AppleFlow/main"
 HOMEPAGE = "https://kianuni.github.io/AppleFlow/"
 REPO_URL = "https://github.com/Kianuni/AppleFlow"
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 
 # 1. Siri & Mandarin Call Screening — MUST go DIRECT with real IP (never proxy, never Fake-IP)
 # Tuple schema: (rule_type, value, note_zh, note_en)
@@ -37,9 +37,7 @@ SIRI_DIRECT_RULES: list[tuple[str, str, str, str]] = [
 # 2. Apple Intelligence Private Cloud Compute (PCC), OHTTP Relay & Geo-Eligibility
 APPLE_PCC_RULES: list[tuple[str, str, str, str]] = [
     ("DOMAIN", "gspe1-ssl.ls.apple.com", "Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）", "Geo-eligibility check (never MitM on iOS 27.2+)"),
-    ("DOMAIN", "gs-loc-cn.apple.com", "保留 CH/A 后缀时的区域定位校验端点", "CN-suffix location/eligibility check endpoint"),
     ("DOMAIN", "api-siri-prod.apple.com", "iOS 27+ 在线 Siri AI 云端推理与编排接口", "iOS 27+ online Siri AI cloud endpoint"),
-    ("DOMAIN", "bag.itunes.apple.com", "保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）", "Lightweight region bag for ChatGPT availability when keeping CH/A"),
     ("DOMAIN-SUFFIX", "smp-device-content.apple.com", "设备资格与扩展内容策略配置", "Device eligibility & content policy config"),
     ("DOMAIN-SUFFIX", "issuer.apple.com", "PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）", "PCC blind signature token issuer (inference / waitlist)"),
     ("DOMAIN-SUFFIX", "ropes.apple.com", "PCC ROPES 隐私推理传输网关", "PCC ROPES inference gateway"),
@@ -128,7 +126,6 @@ FAKE_IP_FILTER_CLASH = [
     "+.smoot.apple.com",
     "+.push.apple.com",
     "gspe1-ssl.ls.apple.com",
-    "gs-loc-cn.apple.com",
     "api-siri-prod.apple.com",
     "+.issuer.apple.com",
     "+.ropes.apple.com",
@@ -256,6 +253,45 @@ def render_surge_module(include_ext: bool) -> str:
         lines.append("# 3. Siri ChatGPT 扩展、Claude 与视觉智能 Google 识图")
         for rtype, val, _, _ in APPLE_AI_EXT_RULES:
             lines.append(f"{rtype},{val},{{{{{{Policy}}}}}}")
+    return "\n".join(lines) + "\n"
+
+
+def render_surge_siri_ai_cha_module() -> str:
+    """Optional Surge module specifically for iOS 27.3+ users keeping CH/A suffix (RegionCode=LL only)
+    with Traditional Chinese (Taiwan) or English Siri AI (Beta) + ChatGPT extension."""
+    lines = [
+        "#!name=AppleFlow · Siri AI (Beta) 繁体/英文 & 保留 CH/A 专项模块",
+        "#!desc=仅面向不使用大陆简体中文 Siri、改为繁体中文（台湾）或英文以开启 iOS 27.3+ 玻璃球 Siri AI (Beta)（含仅改 RegionCode=LL 保留 CH/A 后缀）的场景。注意：若你使用大陆简体普通话 Siri 与普通话来电筛选，请勿启用本模块，改用标准版 AppleFlow-Full.sgmodule。",
+        f"#!author=Kianuni[{REPO_URL}]",
+        f"#!homepage={HOMEPAGE}",
+        "#!category= AppleFlow",
+        f"#!version={VERSION}",
+        "#!arguments=Policy:PROXY",
+        "#!arguments-desc=Policy：填写支持 UDP/QUIC 的低延迟美国策略组或节点名称（例如 PROXY、US）。",
+        "",
+        "[Rule]",
+        "# 1. Siri AI (Beta) 繁体（台湾）/ 英文语音与种子接口（非大陆普通话 Siri 走代理）",
+        "DOMAIN-SUFFIX,guzzoni.apple.com,{{{Policy}}}",
+        "DOMAIN,seed.siri.apple.com,{{{Policy}}}",
+        "DOMAIN,api-siri-prod.apple.com,{{{Policy}}}",
+        "DOMAIN-SUFFIX,smoot.apple.com,{{{Policy}}}",
+        "",
+        "# 2. 保留 CH/A 后缀时的区域校验与 ChatGPT 扩展地区解锁补充域",
+        "DOMAIN,gspe1-ssl.ls.apple.com,{{{Policy}}}",
+        "DOMAIN,gs-loc-cn.apple.com,{{{Policy}}}",
+        "DOMAIN,bag.itunes.apple.com,{{{Policy}}}",
+        "DOMAIN-SUFFIX,smp-device-content.apple.com,{{{Policy}}}",
+        "DOMAIN,wps.apple.com,{{{Policy}}}",
+        "DOMAIN,ls.apple.com,{{{Policy}}}",
+        "DOMAIN,setup.icloud.com,{{{Policy}}}",
+        "",
+        "# 3. Apple PCC 隐私云计算中继与外部 AI 扩展",
+    ]
+    for rtype, val, _, _ in APPLE_PCC_RULES:
+        if val not in ("gspe1-ssl.ls.apple.com", "api-siri-prod.apple.com", "smp-device-content.apple.com"):
+            lines.append(f"{rtype},{val},{{{{{{Policy}}}}}}")
+    for rtype, val, _, _ in APPLE_AI_EXT_RULES:
+        lines.append(f"{rtype},{val},{{{{{{Policy}}}}}}")
     return "\n".join(lines) + "\n"
 
 
@@ -485,6 +521,7 @@ def expected_outputs() -> dict[Path, str]:
         # Client Modules
         ROOT / "modules/AppleFlow.sgmodule": render_surge_module(include_ext=False),
         ROOT / "modules/AppleFlow-Full.sgmodule": render_surge_module(include_ext=True),
+        ROOT / "modules/AppleFlow-SiriAI-CHA.sgmodule": render_surge_siri_ai_cha_module(),
         ROOT / "modules/AppleFlow.plugin": render_loon_plugin(),
         ROOT / "modules/AppleFlow.module": render_shadowrocket_module(),
         ROOT / "modules/AppleFlow.stoverride": render_stash_override(),

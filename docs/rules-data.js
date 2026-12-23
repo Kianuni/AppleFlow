@@ -2,7 +2,7 @@
 // Run `python3 scripts/build_rules.py` after updating rule definitions.
 
 export const APPLEFLOW_META = {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "repoUrl": "https://github.com/Kianuni/AppleFlow",
   "rawBase": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main",
   "pagesUrl": "https://kianuni.github.io/AppleFlow/"
@@ -50,21 +50,9 @@ export const RULE_BUNDLES = {
     },
     {
       "type": "DOMAIN",
-      "value": "gs-loc-cn.apple.com",
-      "noteZh": "保留 CH/A 后缀时的区域定位校验端点",
-      "noteEn": "CN-suffix location/eligibility check endpoint"
-    },
-    {
-      "type": "DOMAIN",
       "value": "api-siri-prod.apple.com",
       "noteZh": "iOS 27+ 在线 Siri AI 云端推理与编排接口",
       "noteEn": "iOS 27+ online Siri AI cloud endpoint"
-    },
-    {
-      "type": "DOMAIN",
-      "value": "bag.itunes.apple.com",
-      "noteZh": "保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）",
-      "noteEn": "Lightweight region bag for ChatGPT availability when keeping CH/A"
     },
     {
       "type": "DOMAIN-SUFFIX",
@@ -422,7 +410,6 @@ export const CLASH_FAKE_IP_FILTER = [
   "+.smoot.apple.com",
   "+.push.apple.com",
   "gspe1-ssl.ls.apple.com",
-  "gs-loc-cn.apple.com",
   "api-siri-prod.apple.com",
   "+.issuer.apple.com",
   "+.ropes.apple.com",
