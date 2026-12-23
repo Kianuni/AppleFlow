@@ -3,7 +3,7 @@
 #!author=Kianuni[https://github.com/Kianuni/AppleFlow]
 #!homepage=https://kianuni.github.io/AppleFlow/
 #!category= AppleFlow
-#!version=1.0.3
+#!version=1.0.4
 #!arguments=Policy:PROXY
 #!arguments-desc=Policy：填写你配置中的低延迟美国策略组或节点名称（例如 PROXY、🇺🇸 美国节点、📟 智能助理、AI）。请确保该节点支持 UDP / QUIC 且勿对 apple-relay 启用 REJECT。
 
@@ -21,16 +21,22 @@ DOMAIN-SUFFIX,smoot.apple.com,DIRECT
 
 # 2. Apple Intelligence 区域准入与 PCC 隐私云计算（置顶防 Apple_All 抢行）
 DOMAIN,gspe1-ssl.ls.apple.com,{{{Policy}}}
+DOMAIN,gs-loc-cn.apple.com,{{{Policy}}}
 DOMAIN,api-siri-prod.apple.com,{{{Policy}}}
+DOMAIN,bag.itunes.apple.com,{{{Policy}}}
+DOMAIN-SUFFIX,smp-device-content.apple.com,{{{Policy}}}
 DOMAIN-SUFFIX,issuer.apple.com,{{{Policy}}}
 DOMAIN-SUFFIX,ropes.apple.com,{{{Policy}}}
 DOMAIN,mask-api.icloud.com,{{{Policy}}}
+DOMAIN,mask-api.fe2.apple-dns.net,{{{Policy}}}
 DOMAIN,mask.icloud.com,{{{Policy}}}
 DOMAIN,mask-h2.icloud.com,{{{Policy}}}
 DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,{{{Policy}}}
 DOMAIN-SUFFIX,app.apple.com,{{{Policy}}}
 DOMAIN-SUFFIX,apple-relay.apple.com,{{{Policy}}}
+DOMAIN,apple-relay.mask.apple-dns.net,{{{Policy}}}
 DOMAIN-SUFFIX,apple-relay.cloudflare.com,{{{Policy}}}
+DOMAIN,apple-carry-relay.cloudflare.com,{{{Policy}}}
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com,{{{Policy}}}
 DOMAIN-SUFFIX,apple-relay.akamaized.net,{{{Policy}}}
 DOMAIN-SUFFIX,cp4.cloudflare.com,{{{Policy}}}

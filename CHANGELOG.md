@@ -2,6 +2,16 @@
 
 All notable changes to **AppleFlow** are documented in this file.
 
+## [v1.0.4](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.4) (2026-12-23)
+
+### 分流规则更新 (Routing Rules)
+- 新增 6 条保留 `CH/A` 销售地区后缀与 `iOS 27.3.1` 场景下的轻量化资格与 PCC 备用中继域名：`gs-loc-cn.apple.com`、`bag.itunes.apple.com`、`smp-device-content.apple.com`、`mask-api.fe2.apple-dns.net`、`apple-relay.mask.apple-dns.net`、`apple-carry-relay.cloudflare.com`。
+- 同步更新 `Apple-PCC`、`Apple-AI-All`、`AppleFlow-All` 规则集、7 大客户端模块、在线工作台 `docs/rules-data.js` 及 Clash / Mihomo / Stash `fake-ip-filter`（保持 `guzzoni.apple.com` 直连，不代理 `icloud-content.com` 与安装包下载域名）。
+
+**Full Changelog**: https://github.com/Kianuni/AppleFlow/compare/v1.0.3...v1.0.4
+
+---
+
 ## [v1.0.3](https://github.com/Kianuni/AppleFlow/releases/tag/v1.0.3) — 2026-12-16
 
 ### 分流规则与文档更新 (Routing Rules & Docs)

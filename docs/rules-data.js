@@ -2,7 +2,7 @@
 // Run `python3 scripts/build_rules.py` after updating rule definitions.
 
 export const APPLEFLOW_META = {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "repoUrl": "https://github.com/Kianuni/AppleFlow",
   "rawBase": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main",
   "pagesUrl": "https://kianuni.github.io/AppleFlow/"
@@ -50,9 +50,27 @@ export const RULE_BUNDLES = {
     },
     {
       "type": "DOMAIN",
+      "value": "gs-loc-cn.apple.com",
+      "noteZh": "保留 CH/A 后缀时的区域定位校验端点",
+      "noteEn": "CN-suffix location/eligibility check endpoint"
+    },
+    {
+      "type": "DOMAIN",
       "value": "api-siri-prod.apple.com",
       "noteZh": "iOS 27+ 在线 Siri AI 云端推理与编排接口",
       "noteEn": "iOS 27+ online Siri AI cloud endpoint"
+    },
+    {
+      "type": "DOMAIN",
+      "value": "bag.itunes.apple.com",
+      "noteZh": "保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）",
+      "noteEn": "Lightweight region bag for ChatGPT availability when keeping CH/A"
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "smp-device-content.apple.com",
+      "noteZh": "设备资格与扩展内容策略配置",
+      "noteEn": "Device eligibility & content policy config"
     },
     {
       "type": "DOMAIN-SUFFIX",
@@ -71,6 +89,12 @@ export const RULE_BUNDLES = {
       "value": "mask-api.icloud.com",
       "noteZh": "PCC / 专用代理匿名令牌签发",
       "noteEn": "PCC anonymous token issuer"
+    },
+    {
+      "type": "DOMAIN",
+      "value": "mask-api.fe2.apple-dns.net",
+      "noteZh": "PCC 匿名令牌签发 DNS 备用域",
+      "noteEn": "PCC mask-api DNS alias"
     },
     {
       "type": "DOMAIN",
@@ -103,10 +127,22 @@ export const RULE_BUNDLES = {
       "noteEn": "PCC OHTTP relay (do not block UDP 443 / QUIC)"
     },
     {
+      "type": "DOMAIN",
+      "value": "apple-relay.mask.apple-dns.net",
+      "noteZh": "PCC 隐私云计算中继 DNS 备用域",
+      "noteEn": "PCC OHTTP relay DNS alias"
+    },
+    {
       "type": "DOMAIN-SUFFIX",
       "value": "apple-relay.cloudflare.com",
       "noteZh": "PCC Cloudflare OHTTP 中继",
       "noteEn": "PCC Cloudflare relay"
+    },
+    {
+      "type": "DOMAIN",
+      "value": "apple-carry-relay.cloudflare.com",
+      "noteZh": "PCC Cloudflare 备用中继节点",
+      "noteEn": "PCC Cloudflare carry relay"
     },
     {
       "type": "DOMAIN-SUFFIX",
@@ -386,15 +422,19 @@ export const CLASH_FAKE_IP_FILTER = [
   "+.smoot.apple.com",
   "+.push.apple.com",
   "gspe1-ssl.ls.apple.com",
+  "gs-loc-cn.apple.com",
   "api-siri-prod.apple.com",
   "+.issuer.apple.com",
   "+.ropes.apple.com",
   "mask-api.icloud.com",
+  "mask-api.fe2.apple-dns.net",
   "mask.icloud.com",
   "mask-h2.icloud.com",
   "+.app.apple.com",
   "+.apple-relay.apple.com",
+  "apple-relay.mask.apple-dns.net",
   "+.apple-relay.cloudflare.com",
+  "apple-carry-relay.cloudflare.com",
   "+.apple-relay.fastly-edge.com",
   "+.apple-relay.akamaized.net"
 ];

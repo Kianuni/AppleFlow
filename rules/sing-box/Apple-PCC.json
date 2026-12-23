@@ -4,13 +4,19 @@
     {
       "domain": [
         "gspe1-ssl.ls.apple.com",
+        "gs-loc-cn.apple.com",
         "api-siri-prod.apple.com",
+        "bag.itunes.apple.com",
         "mask-api.icloud.com",
+        "mask-api.fe2.apple-dns.net",
         "mask.icloud.com",
         "mask-h2.icloud.com",
-        "ss-cleanup-proxy-prod.us-east-1m.app.apple.com"
+        "ss-cleanup-proxy-prod.us-east-1m.app.apple.com",
+        "apple-relay.mask.apple-dns.net",
+        "apple-carry-relay.cloudflare.com"
       ],
       "domain_suffix": [
+        "smp-device-content.apple.com",
         "issuer.apple.com",
         "ropes.apple.com",
         "app.apple.com",

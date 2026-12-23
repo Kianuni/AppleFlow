@@ -95,7 +95,7 @@ export function generateClientConfig({
         : `#!desc = 零 MitM Apple 智能与中文 Siri 分流 — 导入插件后请在 Loon 插件详情页将策略绑定至「${p}」`,
       `#!homepage = ${APPLEFLOW_META.pagesUrl}`,
       `#!system = iOS, iPadOS, macOS`,
-      `#!date = 2026-12-12`,
+      `#!date = 2026-12-23`,
       `#!version = ${APPLEFLOW_META.version}`,
       "",
       "[General]",

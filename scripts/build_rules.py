@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_RAW = "https://raw.githubusercontent.com/Kianuni/AppleFlow/main"
 HOMEPAGE = "https://kianuni.github.io/AppleFlow/"
 REPO_URL = "https://github.com/Kianuni/AppleFlow"
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 
 # 1. Siri & Mandarin Call Screening — MUST go DIRECT with real IP (never proxy, never Fake-IP)
 # Tuple schema: (rule_type, value, note_zh, note_en)
@@ -37,16 +37,22 @@ SIRI_DIRECT_RULES: list[tuple[str, str, str, str]] = [
 # 2. Apple Intelligence Private Cloud Compute (PCC), OHTTP Relay & Geo-Eligibility
 APPLE_PCC_RULES: list[tuple[str, str, str, str]] = [
     ("DOMAIN", "gspe1-ssl.ls.apple.com", "Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）", "Geo-eligibility check (never MitM on iOS 27.2+)"),
+    ("DOMAIN", "gs-loc-cn.apple.com", "保留 CH/A 后缀时的区域定位校验端点", "CN-suffix location/eligibility check endpoint"),
     ("DOMAIN", "api-siri-prod.apple.com", "iOS 27+ 在线 Siri AI 云端推理与编排接口", "iOS 27+ online Siri AI cloud endpoint"),
+    ("DOMAIN", "bag.itunes.apple.com", "保留 CH/A 时 ChatGPT 扩展地区配置包（轻量 JSON，不影响下载）", "Lightweight region bag for ChatGPT availability when keeping CH/A"),
+    ("DOMAIN-SUFFIX", "smp-device-content.apple.com", "设备资格与扩展内容策略配置", "Device eligibility & content policy config"),
     ("DOMAIN-SUFFIX", "issuer.apple.com", "PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）", "PCC blind signature token issuer (inference / waitlist)"),
     ("DOMAIN-SUFFIX", "ropes.apple.com", "PCC ROPES 隐私推理传输网关", "PCC ROPES inference gateway"),
     ("DOMAIN", "mask-api.icloud.com", "PCC / 专用代理匿名令牌签发", "PCC anonymous token issuer"),
+    ("DOMAIN", "mask-api.fe2.apple-dns.net", "PCC 匿名令牌签发 DNS 备用域", "PCC mask-api DNS alias"),
     ("DOMAIN", "mask.icloud.com", "PCC OHTTP 盲化网关", "PCC OHTTP gateway"),
     ("DOMAIN", "mask-h2.icloud.com", "PCC OHTTP HTTP/2 回退网关", "PCC OHTTP H2 fallback"),
     ("DOMAIN", "ss-cleanup-proxy-prod.us-east-1m.app.apple.com", "相册高质量消除云端推理专用节点", "Photos High-Quality Clean Up endpoint"),
     ("DOMAIN-SUFFIX", "app.apple.com", "相册高质量消除与生成式云端服务接口", "Photos High-Quality Clean Up & generative services"),
     ("DOMAIN-SUFFIX", "apple-relay.apple.com", "Apple 智能 PCC 隐私云计算中继（请勿拦截 UDP 443 / QUIC）", "PCC OHTTP relay (do not block UDP 443 / QUIC)"),
+    ("DOMAIN", "apple-relay.mask.apple-dns.net", "PCC 隐私云计算中继 DNS 备用域", "PCC OHTTP relay DNS alias"),
     ("DOMAIN-SUFFIX", "apple-relay.cloudflare.com", "PCC Cloudflare OHTTP 中继", "PCC Cloudflare relay"),
+    ("DOMAIN", "apple-carry-relay.cloudflare.com", "PCC Cloudflare 备用中继节点", "PCC Cloudflare carry relay"),
     ("DOMAIN-SUFFIX", "apple-relay.fastly-edge.com", "PCC Fastly OHTTP 中继", "PCC Fastly relay"),
     ("DOMAIN-SUFFIX", "apple-relay.akamaized.net", "PCC Akamai OHTTP 中继", "PCC Akamai relay"),
     ("DOMAIN-SUFFIX", "cp4.cloudflare.com", "Apple 隐私中继辅助端点", "Apple relay helper endpoint"),
@@ -122,15 +128,19 @@ FAKE_IP_FILTER_CLASH = [
     "+.smoot.apple.com",
     "+.push.apple.com",
     "gspe1-ssl.ls.apple.com",
+    "gs-loc-cn.apple.com",
     "api-siri-prod.apple.com",
     "+.issuer.apple.com",
     "+.ropes.apple.com",
     "mask-api.icloud.com",
+    "mask-api.fe2.apple-dns.net",
     "mask.icloud.com",
     "mask-h2.icloud.com",
     "+.app.apple.com",
     "+.apple-relay.apple.com",
+    "apple-relay.mask.apple-dns.net",
     "+.apple-relay.cloudflare.com",
+    "apple-carry-relay.cloudflare.com",
     "+.apple-relay.fastly-edge.com",
     "+.apple-relay.akamaized.net",
 ]
@@ -257,7 +267,7 @@ def render_loon_plugin() -> str:
         f"#!author = Kianuni[{REPO_URL}]",
         f"#!homepage = {REPO_URL}",
         "#!system = iOS, iPadOS, macOS",
-        "#!date = 2026-12-16",
+        "#!date = 2026-12-23",
         f"#!version = {VERSION}",
         "",
         "[General]",
